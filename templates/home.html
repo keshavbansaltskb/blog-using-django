@@ -1,0 +1,50 @@
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<div class="infinite-container">
+    {% for number in numbers %}
+        <div class="infinite-item">{{ number }}</div>
+    {% endfor %}
+</div>
+<div class="data"></div>
+{% if numbers.has_next %}
+    <label class="loadmore" style="cursor: pointer;">More</label>
+{% endif %}
+
+<script>
+    var csrftoken = "{{ csrf_token }}";
+    $(document).ready(function () {
+        var page = 2;
+        $(".loadmore").click(function () {
+            $.ajax({
+                url: "/loadmore",
+                method: "POST",
+                data: {
+                    points: page,
+                    csrfmiddlewaretoken: csrftoken
+                },
+                success: function(response) {
+                    if (response.data) {
+                        response.data.forEach(function(item) {
+                            $(".data").append(
+                                "<div class='item'>" +
+                                    "<h3>" + item.name + "</h3>" +
+                                    "<p>" + item.description + "</p>" +
+                                    "<img src='" + item.image_url + "' alt='" + item.name + "' />" +
+                                "</div>"
+                            );
+                        });
+                        page += 1;
+                        if (!response.has_next) {
+                            $(".loadmore").hide();  // Hide the button if there's no more data
+                        }
+                    } else if (response.error) {
+                        console.log("Error:", response.error);
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.log("Error: " + error); // Optional: Add error handling for better debugging
+                }
+            });
+        });
+    });
+</script>

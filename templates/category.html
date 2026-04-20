@@ -1,0 +1,41 @@
+{% extends "master.html" %}
+{% load static %}
+{% block main %}
+    <div class="container-fluid" style="margin-top:100px">
+        <div class="row">
+            <div class="col-lg-12">
+                <img src="{% static "images/blog.jpg" %}"  class="img-fluid">
+                <div class="centered">{{form}} Blog </div>
+            </div>
+        </div>
+        <div class="row">
+            {% for topic in rec %}
+                <div class="col-lg-4" style="margin-top:20px"  data-aos="fade-up" data-aos-duration="2000">
+                    <div class="w3-card card-4">
+                        <div class="card-body">
+                            <img src="{{ topic.image.url }}" class="img-fluid"><br><br>
+                            <center><label style="font-size:20px;font-family:serif"><b>{{ topic.topic_title }} </b></label><br></center>
+                            <label>
+                                {% if topic.short_description|length > 80 %}
+                                    {{ topic.short_description|slice:":80" }}...
+                                {% else %}
+                                    {{ topic.short_description }}
+                                {% endif %}
+                            </label>   
+                            <br><br>
+                            <center><a href="/topic/{{topic.id}}"><button class="w3-btn btn-danger">Read More</button></center></a>
+                        </div>
+                    </div>
+
+                    
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+{% endblock main %}
+
+
+
+
+ 

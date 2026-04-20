@@ -1,0 +1,59 @@
+{% extends "master.html" %}
+{% load static %}
+{% block main %}
+    <style>
+        .searchform{
+            width:50%
+        }
+        @media only screen and (max-width: 700px) and (min-width: 300px) {
+            .searchform{
+                width:100%
+            }
+        }
+    </style>
+    <div class="container-fluid" style="margin-top:100px">
+        <div class="row">
+            {% if  topics %}
+                {% for topic in topics  %}
+                    <div class="col-lg-4" style="margin-top:20px"  data-aos="fade-up" data-aos-duration="2000">
+                        <div class="w3-card card-4">
+                            <div class="card-body">
+                                <img src="{{ topic.image.url }}" class="img-fluid"><br><br>
+                                <center><label style="font-size:20px;font-family:serif"><b>{{ topic.topic_title }} </b></label><br></center>
+                                <label>
+                                    {% if topic.short_description|length > 80 %}
+                                        {{ topic.short_description|slice:":80" }}...
+                                    {% else %}
+                                        {{ topic.short_description }}
+                                    {% endif %}
+                                </label>   
+                                <br><br>
+                                <center><a href="/topic/{{topic.id}}"><button class="w3-btn btn-danger">Read More</button></center></a>
+                            </div>
+                        </div>
+
+                        
+                    </div>
+                {% endfor %}
+                
+            {% else %}
+                <div class="col-lg-12">
+                    <label style="font-size:25px;font-family:sans-serif;font-weight:bold;color:red">No topic found, Try another</label>
+                    <br>
+                    <form method="post" action="/search" class="searchform">
+                        {% csrf_token %}
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control" name="search" placeholder="Search Topics...">
+                            <div class="input-group-append">
+                                <button class="input-group-text" id="basic-addon2" type="submit">Search</button>
+                            </div>                    
+                        </div>
+                    </form>
+                    <br>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    
+{% endblock main %}

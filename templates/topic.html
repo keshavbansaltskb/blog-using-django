@@ -1,0 +1,67 @@
+{% extends "master.html" %}
+{% load static %}
+{% block main %}
+    <div class="container-fluid" style="margin-top:100px">
+        <div class="row">
+
+            <div class="col-lg-8" style="margin-bottom:20px">
+                {% if topic %}
+                    <div class="w3-card card-2">
+                        <div class="card-header">
+                            <label style="font-size:20px;font-family:sans-serif"><b>{{ topic.topic_title }}</b></label>
+                        </div>
+                        <div class="container" style="padding:20px" >                            
+                            <img src="{{ topic.image.url }}" alt="{{ topic.title }}" class="img-fluid"><br><br>
+                            <label style="font-size:25px;font-family:serif;font-weight:bold">Decription</label>
+                            <label style="font-size:17px;font-family:serif">{{ topic.description|linebreaks }}</label><br><br>
+                        </div>
+                        <div class="card-footer">
+                            {% if previous_topic_id %}
+                                <a href="/topic/{{previous_topic_id}}" class="btn btn-primary">Previous Blog</a>
+                            {% endif %}
+                            
+                            {% if next_topic_id %}
+                                <a href="/topic/{{next_topic_id}}" class="btn btn-primary" style="float:right">Next Blog</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endif %}
+                
+            </div>
+            
+            <div class="col-lg-4">
+                <form method="post" action="/search">
+                    {% csrf_token %}
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" name="search" placeholder="Search Topics...">
+                        <div class="input-group-append">
+                            <button class="input-group-text" id="basic-addon2" type="submit">Search</button>
+                        </div>                    
+                    </div>
+                </form>
+                <br>
+                <label style="font-size:20px"><b>Some Other Blogs :</b></label>
+                {% for topic in form %}
+                
+                    <div class="w3-card card-4"  style="margin-bottom:20px"  >
+                        <div class="card-body">
+                            <img src="{{ topic.image.url }}"  class="img-fluid"><br><br>
+                            <center><label style="font-size:20px;font-family:serif"><b>{{ topic.topic_title }} </b></label><br></center>
+                            <label>
+                                {% if topic.short_description|length > 80 %}
+                                    {{ topic.short_description|slice:":80" }}...
+                                {% else %}
+                                    {{ topic.short_description }}
+                                {% endif %}
+                            </label>    
+                            <br><br>
+                            <center><a href="/topic/{{topic.id}}"><button class="w3-btn btn-danger">Read More</button></center></a>
+                        </div>
+                    </div>                
+                {% endfor %}
+            </div>
+        </div>
+        
+    </div>
+    
+{% endblock main %}
